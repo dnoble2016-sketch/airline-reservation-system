@@ -14,6 +14,7 @@
       <nav aria-label="Main">
       <a href="index.html">Search flights</a>
       <a href="my-bookings.html" data-show="user" hidden>My bookings</a>
+      <a href="admin.html" data-show="admin" hidden>Admin</a>
       <a href="register.html" data-show="guest">Register</a>
       <a href="login.html" data-show="guest">Sign in</a>
       <span class="who" id="who" data-show="user" hidden></span>
@@ -24,6 +25,11 @@
   <main id="main">
     <h1>My bookings</h1>
     <p class="lede">Reservations made with your account.</p>
+    <form id="lookup-form" class="card" novalidate style="max-width:520px">
+      <label for="lookup">Find a booking by reference</label>
+      <div style="display:flex;gap:8px"><input id="lookup" maxlength="8" autocomplete="off" placeholder="For example Z2D4G7RS"><button class="btn" type="submit">Find booking</button></div>
+      <p id="lookup-msg" class="field-error" role="alert"></p>
+    </form>
     <p id="msg" class="notice error" role="alert" hidden></p>
     <div id="list" aria-live="polite"><p class="loading">Loading bookings...</p></div>
   </main>

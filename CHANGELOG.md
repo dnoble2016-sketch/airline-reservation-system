@@ -17,3 +17,26 @@ Added features: cancellation with simulated refund and seat release, my-bookings
 Fixes: booking reference clipped on the confirmation stub; impossible dates (e.g. 1990-02-30) returned HTTP 500; any 13-19 digit number accepted as a card; flights that had already departed could still be booked through the API.
 Database: migrations/beta.sql upgrades an alpha database (repairs duplicate seat allocations first).
 Pages added: my-bookings.
+
+## production
+Improvements (3 chosen, in addition to the beta improvements):
+1. Administrator interface with role-based access control: dashboard, airports, aircraft (creating one generates its seat map), flight definitions, dated departures (single or batch by date range and weekday, fare editing, cancelling a departure cancels and refunds its bookings) and reservation search / view / cancel. Every `/api/admin/*` route returns 401 to anonymous visitors and 403 to customers; the admin pages also redirect, but the API is what enforces the rule.
+2. Automated test suite and recorded evidence: 35 tests (`npm test`, separate `airline_reservation_test` database) covering validation, fares, promo codes, rollback, a 10-way seat race, cancellation, access control, admin maintenance and persistence across a real server restart. Browser scripts in `tests/browser/` drive the real pages in Chromium.
+3. Accountability and reporting: `audit_log` table written by every administrator change, dashboard figures (upcoming departures, confirmed / cancelled bookings, revenue, refunds, seats sold) and reservation filters.
+4. Usability and accessibility: printable boarding-pass confirmation, booking-reference lookup on My bookings, skip link, keyboard-operable seat map (checked with the keyboard), axe-core WCAG 2.0/2.1 A and AA scan with 0 violations on 12 pages in light and dark themes (plus a control run proving the scanner detects deliberately broken markup), no horizontal scrolling at 390 px on 12 pages.
+Database: `migrations/production.sql` adds `audit_log` (13 tables in total).
+Pages added: admin, admin-airports, admin-aircraft, admin-flights, admin-reservations (13 pages in total).
+Defects found by the new tests and fixed before tagging:
+- A DELETE request with no body was rejected 415 by the JSON-only guard. The guard now lets a body-less DELETE through and still requires JSON when a body is sent.
+- Re-running a departure batch reported "created 3" instead of 0 because MySQL reports an updated duplicate row as changed. The batch now uses a plain insert, counts real inserts and skips `ER_DUP_ENTRY`.
+- The admin pages never loaded `admin-common.js`, so the role guard did not run. All `admin*` pages now include it.
+- A button with `id="reset"` inside a form shadowed `form.reset()`, so saving an airport threw an error after the data was saved. Renamed to `cancel-edit`.
+- Visually hidden table cells escaped their scroll container and caused sideways scrolling on a phone-width screen. `.table-wrap` is now `position: relative`.
+Known limitations (not fixed, stated honestly):
+- One flight per booking (no connections, round trips, hotels or car rentals); payments are simulated and only the last four card digits are stored.
+- Sessions use the in-memory store, so everyone is signed out when the server restarts (bookings are kept; verified by test).
+- Nothing stops one aircraft being assigned to two overlapping departures.
+- The admin pages are static HTML. Authorization is enforced by the API; the page redirect is a convenience.
+- The login rate limit is per IP address.
+- Automated tests ran against MariaDB 10.11 in the build environment, not MySQL 8; the schema uses only features common to both.
+- axe-core finds only part of the accessibility problems; the confirmation page was checked by hand, not by the scan.

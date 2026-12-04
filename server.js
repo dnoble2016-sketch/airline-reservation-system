@@ -35,6 +35,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/promos', require('./routes/promos'));
+app.use('/api/admin', require('./routes/admin'));
 app.use('/api', require('./routes/flights'));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage flights and departures - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="my-bookings.html" data-show="user" hidden>My bookings</a>
+      <a href="admin.html" data-show="admin" hidden>Admin</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="subnav" aria-label="Administration">
+      <a href="admin.html">Dashboard</a>
+      <a href="admin-flights.html">Flights and departures</a>
+      <a href="admin-reservations.html">Reservations</a>
+      <a href="admin-airports.html">Airports</a>
+      <a href="admin-aircraft.html">Aircraft</a>
+    </nav>
+    <h1>Flights and departures</h1>
+    <p class="lede">A flight is a reusable definition (route, time of day, default fares). A departure is that flight on one date, with its own fares and aircraft.</p>
+    <p id="msg" class="notice error" role="alert" hidden></p>
+    <h2>Flights</h2>
+    <form id="flight-form" class="card" novalidate>
+      <h3 id="flight-form-title" style="margin-top:0">Add a flight</h3>
+      <div class="grid three">
+        <div class="field"><label for="flightNumber">Flight number</label><input id="flightNumber" maxlength="8" autocomplete="off" required></div>
+        <div class="field"><label for="originCode">From</label><select id="originCode" required></select></div>
+        <div class="field"><label for="destinationCode">To</label><select id="destinationCode" required></select></div>
+      </div>
+      <div class="grid three">
+        <div class="field"><label for="scheduledDeparture">Departure time <span class="hint">(24-hour)</span></label><input id="scheduledDeparture" type="time" required></div>
+        <div class="field"><label for="durationMinutes">Duration <span class="hint">(minutes)</span></label><input id="durationMinutes" type="number" min="20" max="1500" required></div>
+        <div class="field"><label for="baseEconomyFare">Economy fare ($)</label><input id="baseEconomyFare" type="number" min="0" step="0.01" required></div>
+      </div>
+      <div class="field" style="max-width:260px"><label for="baseBusinessFare">Business fare ($)</label><input id="baseBusinessFare" type="number" min="0" step="0.01" required></div>
+      <div id="flight-msg" class="notice error" role="alert" hidden></div>
+      <div class="actions"><button class="btn primary" type="submit" id="flight-save">Add flight</button><button class="btn ghost" type="button" id="flight-reset" hidden>Cancel edit</button></div>
+    </form>
+    <div id="flights" aria-live="polite"><p class="loading">Loading flights...</p></div>
+
+    <h2>Schedule departures</h2>
+    <form id="batch-form" class="card" novalidate>
+      <div class="grid two">
+        <div class="field"><label for="b-flight">Flight</label><select id="b-flight" required></select></div>
+        <div class="field"><label for="b-aircraft">Aircraft</label><select id="b-aircraft" required></select></div>
+      </div>
+      <div class="grid two">
+        <div class="field"><label for="b-start">First date</label><input id="b-start" type="date" required></div>
+        <div class="field"><label for="b-end">Last date</label><input id="b-end" type="date" required></div>
+      </div>
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 12px"><legend style="font-weight:600;margin-bottom:4px">Days of the week</legend>
+        <div id="b-days" class="actions" style="margin-top:0"></div></fieldset>
+      <div class="grid two">
+        <div class="field"><label for="b-eco">Economy fare ($) <span class="hint">(blank = flight default)</span></label><input id="b-eco" type="number" min="0" step="0.01"></div>
+        <div class="field"><label for="b-biz">Business fare ($) <span class="hint">(blank = flight default)</span></label><input id="b-biz" type="number" min="0" step="0.01"></div>
+      </div>
+      <div id="b-msg" class="notice error" role="alert" hidden></div>
+      <button class="btn primary" type="submit">Create departures</button>
+    </form>
+
+    <h2>Departures and fares</h2>
+    <form id="filter-form" class="card" novalidate>
+      <div class="grid three">
+        <div class="field"><label for="f-flight">Flight</label><select id="f-flight"><option value="">All flights</option></select></div>
+        <div class="field"><label for="f-from">From date</label><input id="f-from" type="date"></div>
+        <div class="field"><label for="f-to">To date</label><input id="f-to" type="date"></div>
+      </div>
+      <button class="btn" type="submit">Show departures</button>
+    </form>
+    <div id="departures" aria-live="polite"><p class="loading">Loading departures...</p></div>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-flights.js"></script>
+</body>
+</html>

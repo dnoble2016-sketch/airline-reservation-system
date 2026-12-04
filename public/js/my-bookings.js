@@ -35,5 +35,13 @@
       }));
     } catch (e) { list.innerHTML = ''; AR.showMessage(msg, e.message); }
   }
+  document.getElementById('lookup-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const ref = document.getElementById('lookup').value.trim().toUpperCase();
+    const out = document.getElementById('lookup-msg');
+    if (!/^[A-Z0-9]{8}$/.test(ref)) { out.textContent = 'A booking reference has 8 letters and digits, for example Z2D4G7RS.'; return; }
+    out.textContent = '';
+    location.href = 'confirmation.html?ref=' + encodeURIComponent(ref);
+  });
   load();
 })();

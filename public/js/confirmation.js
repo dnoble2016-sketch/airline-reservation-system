@@ -43,9 +43,11 @@
       <div id="cancel-area"></div>
       <div class="actions">
         ${canCancel ? '<button type="button" class="btn danger" id="cancel-start">Cancel booking</button>' : ''}
+        <button type="button" class="btn ghost" id="print">Print confirmation</button>
         <a class="btn ghost" href="my-bookings.html">My bookings</a>
         <a class="btn primary" href="index.html">Search more flights</a>
       </div>`;
+    document.getElementById('print').addEventListener('click', () => window.print());
     if (canCancel) {
       document.getElementById('cancel-start').addEventListener('click', () => {
         document.getElementById('cancel-area').innerHTML = `<div class="confirm-panel" role="alertdialog" aria-labelledby="cp-title">

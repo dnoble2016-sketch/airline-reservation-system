@@ -1,0 +1,31 @@
+anonymous visitor opening admin.html was redirected to: login.html?next=admin.html
+anonymous GET /api/admin/summary -> 401
+signed in as Demo Administrator - admin link visible: True
+dashboard tiles: 7
+empty name message: Enter the airport name and the city.
+airport add: Airport ABC added.
+duplicate airport message: An airport with code ATL already exists.
+delete airport in use: This airport is in use by other records and cannot be deleted.
+delete unused airport: Airport deleted.
+layout note: This layout creates 24 seats.
+aircraft add: Aircraft N900TS added.
+business below economy message: The business fare cannot be lower than the economy fare.
+flight add: Flight AR999 added.
+schedule departures: Created 7 departure(s). Skipped 0 (already scheduled or already in the past).
+same range again: Created 0 departure(s). Skipped 7 (already scheduled or already in the past).
+fare save: Fares saved. Existing bookings keep the fare they paid.
+reservations listed: 1
+cancelled-only filter rows: 1
+empty state: No reservations match. Change the search and try again.
+customer sees admin link: False
+customer opening admin-reservations.html was redirected to: index.html
+customer GET /api/admin/reservations -> 403
+customer POST /api/admin/airports -> 403
+first Tab focuses: skip-link | visible: True
+after Enter, URL hash: #main
+seat 3C selected by keyboard (aria-pressed): true
+mobile admin page has horizontal page scroll: False
+mobile admin-flights.html horizontal page scroll: False
+mobile admin-reservations.html horizontal page scroll: False
+mobile my-bookings.html horizontal page scroll: False
+console errors: ['Failed to load resource: the server responded with a status of 401 (Unauthorized)', 'Failed to load resource: the server responded with a status of 409 (Conflict)', 'Failed to load resource: the server responded with a status of 409 (Conflict)']

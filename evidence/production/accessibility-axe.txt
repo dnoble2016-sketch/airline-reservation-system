@@ -1,0 +1,27 @@
+axe-core WCAG 2.0/2.1 A and AA automated scan (login pages, public pages, customer pages, admin pages; light and dark theme)
+[light] index.html               violations: 0
+[light] register.html            violations: 0
+[light] login.html               violations: 0
+[light] flights.html             violations: 0
+[light] flight-details.html      violations: 0
+[light] booking.html             violations: 0
+[light] my-bookings.html         violations: 0
+[light] admin.html               violations: 0
+[light] admin-flights.html       violations: 0
+[light] admin-reservations.html  violations: 0
+[light] admin-airports.html      violations: 0
+[light] admin-aircraft.html      violations: 0
+[dark ] index.html               violations: 0
+[dark ] register.html            violations: 0
+[dark ] login.html               violations: 0
+[dark ] flights.html             violations: 0
+[dark ] flight-details.html      violations: 0
+[dark ] booking.html             violations: 0
+[dark ] my-bookings.html         violations: 0
+[dark ] admin.html               violations: 0
+[dark ] admin-flights.html       violations: 0
+[dark ] admin-reservations.html  violations: 0
+[dark ] admin-airports.html      violations: 0
+[dark ] admin-aircraft.html      violations: 0
+TOTAL violation types across all pages and both themes: 0
+control (deliberately broken markup) detected: ['button-name', 'color-contrast', 'image-alt', 'label']

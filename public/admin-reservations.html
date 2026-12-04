@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage reservations - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="my-bookings.html" data-show="user" hidden>My bookings</a>
+      <a href="admin.html" data-show="admin" hidden>Admin</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="subnav" aria-label="Administration">
+      <a href="admin.html">Dashboard</a>
+      <a href="admin-flights.html">Flights and departures</a>
+      <a href="admin-reservations.html">Reservations</a>
+      <a href="admin-airports.html">Airports</a>
+      <a href="admin-aircraft.html">Aircraft</a>
+    </nav>
+    <h1>Reservations</h1>
+    <p class="lede">Find any customer's booking, review passengers and seats, or cancel with a simulated refund.</p>
+    <p id="msg" class="notice error" role="alert" hidden></p>
+    <form id="filter-form" class="card" novalidate>
+      <div class="grid three">
+        <div class="field"><label for="r-ref">Reference <span class="hint">(starts with)</span></label><input id="r-ref" maxlength="8" autocomplete="off"></div>
+        <div class="field"><label for="r-email">Customer email <span class="hint">(contains)</span></label><input id="r-email" autocomplete="off"></div>
+        <div class="field"><label for="r-flight">Flight number</label><input id="r-flight" maxlength="8" autocomplete="off"></div>
+      </div>
+      <div class="field" style="max-width:260px"><label for="r-status">Status</label><select id="r-status"><option value="">Any status</option><option>CONFIRMED</option><option>CANCELLED</option></select></div>
+      <button class="btn primary" type="submit">Search reservations</button>
+    </form>
+    <div id="list" aria-live="polite"><p class="loading">Loading reservations...</p></div>
+    <div id="detail" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin-reservations.js"></script>
+</body>
+</html>

@@ -106,7 +106,7 @@ input[aria-invalid="true"] { border-color: var(--bad); border-width: 2px; }
 .legend .l-taken::before { background: var(--line); }
 
 /* Tables */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; } /* position: keeps visually hidden cells inside the scrolling wrapper */
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { background: var(--paper); font-size: .9rem; }
@@ -144,3 +144,26 @@ tfoot td { font-weight: 700; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .confirm-panel { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: var(--radius); padding: 12px 14px; margin-top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Administrator area */
+.subnav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.subnav a { padding: 6px 12px; border-radius: var(--radius); text-decoration: none; color: var(--ink); border: 1px solid transparent; }
+.subnav a:hover { border-color: var(--line); background: var(--surface); }
+.subnav a[aria-current="page"] { background: var(--slate); color: #fff; }
+h3 { font-size: 1.05rem; margin: 0 0 10px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: var(--radius); padding: 12px 14px; }
+.tile dt { color: var(--ink-soft); font-size: .85rem; }
+.tile dd { margin: 2px 0 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Printable confirmation: only the itinerary, passengers and fare are printed */
+@media print {
+  .site-header, .site-footer, .actions, .skip-link, #cancel-area, .subnav { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .pass { break-inside: avoid; border-color: #000; }
+  .pass .stub { background: #fff; color: #000; border-left-color: #000; }
+  .pass .stub .kv dt { color: #333; }
+  .card { border-color: #999; }
+  a { color: #000; text-decoration: none; }
+}

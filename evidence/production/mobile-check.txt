@@ -1,0 +1,13 @@
+index.html               scrollWidth 390 / viewport 390 ok
+register.html            scrollWidth 390 / viewport 390 ok
+login.html               scrollWidth 390 / viewport 390 ok
+flights.html             scrollWidth 390 / viewport 390 ok
+flight-details.html      scrollWidth 390 / viewport 390 ok
+booking.html             scrollWidth 390 / viewport 390 ok
+my-bookings.html         scrollWidth 390 / viewport 390 ok
+admin.html               scrollWidth 390 / viewport 390 ok
+admin-flights.html       scrollWidth 390 / viewport 390 ok
+admin-reservations.html  scrollWidth 390 / viewport 390 ok
+admin-airports.html      scrollWidth 390 / viewport 390 ok
+admin-aircraft.html      scrollWidth 390 / viewport 390 ok
+pages with horizontal page scroll: 0

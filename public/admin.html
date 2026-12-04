@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator dashboard - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="my-bookings.html" data-show="user" hidden>My bookings</a>
+      <a href="admin.html" data-show="admin" hidden>Admin</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="subnav" aria-label="Administration">
+      <a href="admin.html">Dashboard</a>
+      <a href="admin-flights.html">Flights and departures</a>
+      <a href="admin-reservations.html">Reservations</a>
+      <a href="admin-airports.html">Airports</a>
+      <a href="admin-aircraft.html">Aircraft</a>
+    </nav>
+    <h1>Administrator dashboard</h1>
+    <p class="lede">Bookings, revenue and seat sales across all upcoming departures.</p>
+    <p id="msg" class="notice error" role="alert" hidden></p>
+    <div id="dash" aria-live="polite"><p class="loading">Loading dashboard...</p></div>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

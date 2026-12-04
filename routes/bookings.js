@@ -8,6 +8,7 @@ const { generateReference } = require('../lib/reference');
 const { getBookingByReference } = require('../lib/bookingQueries');
 const { validateBooking } = require('../lib/validate');
 const { evaluatePromo } = require('../lib/promo');
+const { cancelBookingRows } = require('../lib/cancel');
 
 const router = express.Router();
 
@@ -128,11 +129,7 @@ router.post('/:reference/cancel', requireAuth, asyncHandler(async (req, res) => 
     if (!b || b.user_id !== req.session.user.id) throw new HttpError(404, 'Booking not found.');
     if (b.status === 'CANCELLED') throw new HttpError(409, 'This booking is already cancelled.');
     if (!b.is_future) throw new HttpError(409, 'This flight has already departed, so the booking can no longer be cancelled.');
-    await conn.execute(
-      `UPDATE seat_assignments sa JOIN booking_passengers bp ON bp.booking_passenger_id = sa.booking_passenger_id
-       SET sa.status = 'CANCELLED' WHERE bp.booking_id = ?`, [b.booking_id]);
-    await conn.execute("UPDATE bookings SET status = 'CANCELLED', cancelled_at = NOW() WHERE booking_id = ?", [b.booking_id]);
-    await conn.execute("UPDATE payments SET status = 'REFUNDED', refunded_at = NOW() WHERE booking_id = ? AND status = 'PAID'", [b.booking_id]);
+    await cancelBookingRows(conn, b.booking_id);
   });
   const booking = await getBookingByReference(pool, reference);
   delete booking.ownerId;

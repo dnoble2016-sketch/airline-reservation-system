@@ -1,0 +1,7 @@
+Register with email "not-an-email" and password "123456":  400 (rejected)
+Header X-Powered-By on pages:                              absent
+Header Content-Security-Policy on pages:                   present
+Header X-Content-Type-Options on pages:                    nosniff
+Booking with card 1234567812345678 and birth date 1990-02-30: 400 (rejected)
+POST sent as text/plain (cross-site form style):           415
+15 wrong-password logins in a row, responses blocked (429): 7
