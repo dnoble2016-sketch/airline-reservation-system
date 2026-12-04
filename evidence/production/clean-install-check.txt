@@ -1,0 +1,9 @@
+Clean-install check of git tag 'production' (fresh clone, empty node_modules, new database)
+date: 2026-12-04T10:06Z
+commands: git clone; git checkout production; cp .env.example .env (edited DB user/password/name/port); npm ci; npm run db:reset; node server.js; npm test
+npm ci: found 0 vulnerabilities
+db:reset: Ran schema.sql, Ran seed.sql, Done. 560 dated departures are available.
+GET /: 200; GET /api/airports: 9 airports returned; admin sign-in: role ADMIN; GET /api/admin/summary: upcomingDepartures 560, bookings 0
+# tests 35
+# pass 35
+# fail 0
