@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a flight - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Find a flight</h1>
+    <p class="lede">Search the demo schedule, choose your seats and get a booking reference.</p>
+    <form id="search-form" class="card" novalidate>
+      <div class="grid two">
+        <div class="field"><label for="origin">From</label><select id="origin" required><option value="">Loading airports...</option></select></div>
+        <div class="field"><label for="destination">To</label><select id="destination" required><option value="">Loading airports...</option></select></div>
+      </div>
+      <div class="grid two">
+        <div class="field"><label for="date">Departure date</label><input type="date" id="date" required></div>
+        <div class="field"><label for="passengers">Passengers <span class="hint">(1 to 6)</span></label><input type="number" id="passengers" min="1" max="6" value="1" required></div>
+      </div>
+      <p id="msg" class="notice error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Search flights</button>
+    </form>
+    <h2>How booking works</h2>
+    <ol class="steps">
+      <li><strong>Search</strong><br>Pick two airports, a date and how many people are flying.</li>
+      <li><strong>Choose a flight</strong><br>Compare times and fares, then review the details.</li>
+      <li><strong>Pick seats</strong><br>Enter passenger details and select a seat for each person.</li>
+      <li><strong>Confirm</strong><br>Pay with a simulated card and receive your booking reference.</li>
+    </ol>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

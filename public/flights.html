@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight results - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Choose your flight</h1>
+    <p id="summary" class="lede">Loading search...</p>
+    <p><a href="index.html">Change search</a></p>
+    <p id="msg" class="notice error" role="alert" hidden></p>
+    <div id="results" aria-live="polite"><p class="loading">Searching flights...</p></div>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/flights.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Create an account</h1>
+    <p class="lede">An account lets you book flights and look up your reservations.</p>
+    <form id="register-form" class="card" novalidate style="max-width:460px">
+      <div class="field"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password <span class="hint">(at least 6 characters)</span></label><input id="password" type="password" autocomplete="new-password" required></div>
+      <p id="msg" class="notice error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Create account</button>
+      <p style="margin-top:14px">Already registered? <a href="login.html">Sign in</a></p>
+    </form>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

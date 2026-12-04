@@ -1,0 +1,6 @@
+registered and signed in as Sam Rivera
+search results: 1 flight(s)
+summary footer: Total fare	$538.00
+booking reference DND9GT8T | Booking reference DND9GT8T Status CONFIRMED
+no-results state shown
+console errors: none

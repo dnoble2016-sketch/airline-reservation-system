@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passengers and seats - Airline Reservation System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Airline Reservation</a>
+      <nav aria-label="Main">
+      <a href="index.html">Search flights</a>
+      <a href="register.html" data-show="guest">Register</a>
+      <a href="login.html" data-show="guest">Sign in</a>
+      <span class="who" id="who" data-show="user" hidden></span>
+      <button type="button" id="signout" data-show="user" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Passengers and seats</h1>
+    <p id="flight-line" class="lede">Loading flight...</p>
+    <p id="msg" class="notice error" role="alert" hidden></p>
+    <form id="booking-form" novalidate hidden>
+      <h2>Passenger details</h2>
+      <div id="passenger-forms"></div>
+      <h2>Select seats</h2>
+      <p class="hint" id="seat-help"></p>
+      <div id="seat-chooser" role="group" aria-label="Choose a seat for passenger" class="actions" style="margin-top:0"></div>
+      <div class="legend" aria-hidden="true"><span>Economy</span><span class="l-biz">Business</span><span class="l-sel">Selected</span><span class="l-taken">Taken</span></div>
+      <div id="seatmap" class="seatmap" role="group" aria-label="Seat map"></div>
+      <h2>Payment (simulated)</h2>
+      <div class="card" style="max-width:520px">
+        <div class="field"><label for="cardNumber">Test card number <span class="hint">(fictional, e.g. 4111 1111 1111 1111; only the last four digits are kept)</span></label><input id="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4111 1111 1111 1111"></div>
+      </div>
+
+      <h2>Fare summary</h2>
+      <div class="card table-wrap"><table><thead><tr><th>Passenger</th><th>Seat</th><th>Class</th><th class="num">Fare</th></tr></thead><tbody id="summary-body"></tbody><tfoot id="summary-foot"></tfoot></table></div>
+      <div id="submit-msg" class="notice error" role="alert" hidden></div>
+      <button class="btn primary" type="submit" id="submit-btn">Confirm booking</button>
+    </form>
+  </main>
+  <footer class="site-footer">Course project demo. Fictional flights and passengers; payments are simulated.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Seat 6D on departure 160: 10 simultaneous requests
+  accepted (201): 4   rejected (409): 6   other: 0
+  ACTIVE assignments for that seat in MySQL: 4
+RESULT: FAIL - the seat was allocated more than once
