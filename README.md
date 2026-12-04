@@ -1,4 +1,4 @@
-# Airline Reservation System (alpha)
+# Airline Reservation System (beta)
 
 Node.js + Express + MySQL + plain HTML/CSS. See CHANGELOG.md for status.
 

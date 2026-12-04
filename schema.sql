@@ -1,4 +1,4 @@
--- Airline Reservation System - schema (ALPHA)
+-- Airline Reservation System - schema (BETA)
 -- Works on MySQL 8.0+ and MariaDB 10.5+. Run with:  npm run db:reset
 CREATE DATABASE IF NOT EXISTS airline_reservation
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -88,12 +88,30 @@ CREATE TABLE flight_instances (
   CONSTRAINT ck_instance_fares CHECK (economy_fare >= 0 AND business_fare >= 0)
 ) ENGINE=InnoDB;
 
+CREATE TABLE promo_codes (
+  promo_id       INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code           VARCHAR(20) NOT NULL,
+  description    VARCHAR(120) NOT NULL,
+  discount_type  ENUM('PERCENT','FIXED') NOT NULL,
+  discount_value DECIMAL(10,2) NOT NULL,
+  min_subtotal   DECIMAL(10,2) NOT NULL DEFAULT 0,
+  expires_on     DATE NOT NULL,
+  is_active      TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (promo_id),
+  UNIQUE KEY uq_promo_code (code),
+  CONSTRAINT ck_promo_value CHECK (discount_value > 0 AND (discount_type <> 'PERCENT' OR discount_value <= 100)),
+  CONSTRAINT ck_promo_min CHECK (min_subtotal >= 0)
+) ENGINE=InnoDB;
+
 CREATE TABLE bookings (
   booking_id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
   booking_reference CHAR(8) NOT NULL,
   user_id           INT UNSIGNED NOT NULL,
   instance_id       INT UNSIGNED NOT NULL,
   status            ENUM('CONFIRMED','CANCELLED') NOT NULL DEFAULT 'CONFIRMED',
+  subtotal          DECIMAL(10,2) NOT NULL,
+  discount_amount   DECIMAL(10,2) NOT NULL DEFAULT 0,
+  promo_id          INT UNSIGNED NULL,
   total_fare        DECIMAL(10,2) NOT NULL,
   created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   cancelled_at      TIMESTAMP NULL DEFAULT NULL,
@@ -101,9 +119,11 @@ CREATE TABLE bookings (
   UNIQUE KEY uq_bookings_reference (booking_reference),
   KEY ix_bookings_user (user_id, created_at),
   KEY ix_bookings_instance (instance_id),
+  KEY ix_bookings_promo (promo_id),
+  CONSTRAINT fk_bookings_promo FOREIGN KEY (promo_id) REFERENCES promo_codes (promo_id),
   CONSTRAINT fk_bookings_user FOREIGN KEY (user_id) REFERENCES users (user_id),
   CONSTRAINT fk_bookings_instance FOREIGN KEY (instance_id) REFERENCES flight_instances (instance_id),
-  CONSTRAINT ck_bookings_total CHECK (total_fare >= 0)
+  CONSTRAINT ck_bookings_total CHECK (subtotal >= 0 AND discount_amount >= 0 AND discount_amount <= subtotal AND total_fare = subtotal - discount_amount)
 ) ENGINE=InnoDB;
 
 CREATE TABLE passengers (
@@ -136,8 +156,12 @@ CREATE TABLE seat_assignments (
   instance_id          INT UNSIGNED NOT NULL,
   seat_id              INT UNSIGNED NOT NULL,
   status               ENUM('ACTIVE','CANCELLED') NOT NULL DEFAULT 'ACTIVE',
+  -- seat_id while the assignment is ACTIVE, NULL once cancelled. NULLs do not collide in a UNIQUE index,
+  -- so (instance_id, active_seat_key) allows at most one ACTIVE allocation of a seat per departure.
+  active_seat_key      INT UNSIGNED GENERATED ALWAYS AS (IF(status = 'ACTIVE', seat_id, NULL)) STORED,
   PRIMARY KEY (assignment_id),
   UNIQUE KEY uq_assignment_ticket (booking_passenger_id),
+  UNIQUE KEY uq_active_seat (instance_id, active_seat_key),
   KEY ix_assignment_seat (instance_id, seat_id, status),
   KEY ix_assignment_seat_id (seat_id),
   CONSTRAINT fk_sa_bp FOREIGN KEY (booking_passenger_id) REFERENCES booking_passengers (booking_passenger_id),

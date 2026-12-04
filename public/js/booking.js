@@ -7,6 +7,7 @@
   const form = document.getElementById('booking-form');
   const submitMsg = document.getElementById('submit-msg');
   let flight; let seats = []; let active = 0;
+  let promo = null; // applied promo details from the server
   const chosen = new Array(count).fill(null); // seatId chosen for each passenger
 
   const seatById = (sid) => seats.find((s) => s.seatId === sid);
@@ -66,6 +67,13 @@
     renderChooser(); renderSeatMap(); renderSummary();
   }
 
+  const subtotalCents = () => chosen.reduce((sum, sid) => sum + (sid ? Math.round(fareFor(seatById(sid)) * 100) : 0), 0);
+  const discountFor = (sub) => {
+    if (!promo || sub < Math.round(promo.minSubtotal * 100)) return 0;
+    const d = promo.discountType === 'PERCENT' ? Math.round((sub * promo.discountValue) / 100) : Math.round(promo.discountValue * 100);
+    return Math.min(d, sub);
+  };
+
   function renderSummary() {
     let totalCents = 0;
     document.getElementById('summary-body').innerHTML = chosen.map((sid, i) => {
@@ -73,7 +81,11 @@
       if (s) totalCents += Math.round(fareFor(s) * 100);
       return `<tr><td>${AR.esc(passengerName(i))}</td><td>${s ? AR.esc(s.seatNumber) : 'Not selected'}</td><td>${s ? AR.esc(s.seatClass.toLowerCase()) : '-'}</td><td class="num">${s ? AR.money(fareFor(s)) : '-'}</td></tr>`;
     }).join('');
-    document.getElementById('summary-foot').innerHTML = `<tr><td colspan="3">Total fare</td><td class="num">${AR.money(totalCents / 100)}</td></tr>`;
+    const disc = discountFor(totalCents);
+    document.getElementById('summary-foot').innerHTML =
+      `<tr><td colspan="3">Subtotal</td><td class="num">${AR.money(totalCents / 100)}</td></tr>` +
+      (promo ? `<tr><td colspan="3">Promo ${AR.esc(promo.code)}${disc === 0 ? ' (needs a higher subtotal)' : ''}</td><td class="num">-${AR.money(disc / 100)}</td></tr>` : '') +
+      `<tr><td colspan="3">Total fare</td><td class="num">${AR.money((totalCents - disc) / 100)}</td></tr>`;
   }
 
   async function loadFlight() {
@@ -91,6 +103,21 @@
     AR.showMessage(msg, e.status === 404 ? 'That flight could not be found.' : e.message);
     return;
   }
+
+  document.getElementById('promoCode').addEventListener('input', () => { promo = null; AR.showMessage(document.getElementById('promo-msg'), ''); renderSummary(); });
+  document.getElementById('promo-apply').addEventListener('click', async () => {
+    const pm = document.getElementById('promo-msg');
+    const code = document.getElementById('promoCode').value.trim().toUpperCase();
+    promo = null;
+    if (!code) { AR.showMessage(pm, 'Enter a promo code first.', 'info'); renderSummary(); return; }
+    if (subtotalCents() === 0) { AR.showMessage(pm, 'Select your seats first so the promo code can be checked against your fare.', 'info'); return; }
+    try {
+      const r = await AR.api('/promos/validate', { method: 'POST', body: { code, subtotal: subtotalCents() / 100 } });
+      promo = r.promo;
+      AR.showMessage(pm, `${promo.code} applied: ${promo.description}.`, 'ok');
+    } catch (e) { AR.showMessage(pm, e.message, 'error'); }
+    renderSummary();
+  });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -113,7 +140,7 @@
     const btn = document.getElementById('submit-btn');
     btn.disabled = true; btn.textContent = 'Booking...';
     try {
-      const { booking } = await AR.api('/bookings', { method: 'POST', body: { instanceId: Number(id), passengers, payment: { cardNumber: document.getElementById('cardNumber').value } } });
+      const { booking } = await AR.api('/bookings', { method: 'POST', body: { instanceId: Number(id), passengers, payment: { cardNumber: document.getElementById('cardNumber').value }, promoCode: promo && discountFor(subtotalCents()) > 0 ? promo.code : undefined } });
       location.href = 'confirmation.html?ref=' + encodeURIComponent(booking.reference);
     } catch (e) {
       AR.showMessage(submitMsg, e.message);

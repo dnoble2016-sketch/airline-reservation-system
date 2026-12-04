@@ -29,7 +29,7 @@ async function login() {
     headers: { 'Content-Type': 'application/json', Cookie: cookie },
     body: JSON.stringify({
       instanceId: inst.instance_id,
-      passengers: [{ firstName: `Racer${i}`, lastName: 'Test', dateOfBirth: '1990-01-01', seatId: seat.seat_id }],
+      passengers: [{ firstName: `Racer${String.fromCharCode(65 + (i % 26))}`, lastName: 'Test', dateOfBirth: '1990-01-01', seatId: seat.seat_id }],
       payment: { cardNumber: '4111111111111111' },
     }),
   }).then((r) => r.status));

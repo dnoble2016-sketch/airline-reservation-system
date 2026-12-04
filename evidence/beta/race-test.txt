@@ -1,0 +1,4 @@
+Seat 6D on departure 160: 10 simultaneous requests
+  accepted (201): 1   rejected (409): 9   other: 0
+  ACTIVE assignments for that seat in MySQL: 1
+RESULT: PASS - exactly one booking holds the seat

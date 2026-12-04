@@ -114,10 +114,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tfoot td { font-weight: 700; }
 
 /* Boarding-pass style confirmation */
-.pass { background: var(--surface); border: 2px solid var(--slate); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1fr 220px; margin-bottom: 18px; }
+.pass { background: var(--surface); border: 2px solid var(--slate); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 1fr 260px; margin-bottom: 18px; }
 .pass .main { padding: 20px 22px; }
 .pass .stub { padding: 20px 18px; background: var(--slate); color: #fff; border-left: 3px dashed var(--amber); }
-.pass .code { font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.pass .code { font-size: 1.7rem; font-weight: 800; letter-spacing: .06em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .pass .cities { display: flex; align-items: center; gap: 14px; font-size: 2rem; font-weight: 800; margin: 6px 0 10px; }
 .pass .cities small { display: block; font-size: .85rem; font-weight: 400; color: var(--ink-soft); }
 .pass .arrow { color: var(--amber-dark); }
@@ -140,3 +140,7 @@ tfoot td { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .seat { transition: background-color .12s ease; }
 }
+
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.confirm-panel { background: var(--bad-bg); border: 1px solid var(--bad); border-radius: var(--radius); padding: 12px 14px; margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

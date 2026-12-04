@@ -13,6 +13,7 @@
       <a class="brand" href="index.html">Airline Reservation</a>
       <nav aria-label="Main">
       <a href="index.html">Search flights</a>
+      <a href="my-bookings.html" data-show="user" hidden>My bookings</a>
       <a href="register.html" data-show="guest">Register</a>
       <a href="login.html" data-show="guest">Sign in</a>
       <span class="who" id="who" data-show="user" hidden></span>
@@ -36,7 +37,12 @@
       <div class="card" style="max-width:520px">
         <div class="field"><label for="cardNumber">Test card number <span class="hint">(fictional, e.g. 4111 1111 1111 1111; only the last four digits are kept)</span></label><input id="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4111 1111 1111 1111"></div>
       </div>
-
+      <h2>Promo code</h2>
+      <div class="card" style="max-width:520px">
+        <div class="field"><label for="promoCode">Promo code <span class="hint">(optional)</span></label>
+          <div style="display:flex;gap:8px"><input id="promoCode" autocomplete="off" maxlength="20"><button type="button" class="btn ghost" id="promo-apply">Apply</button></div></div>
+        <p id="promo-msg" class="notice info" role="status" hidden></p>
+      </div>
       <h2>Fare summary</h2>
       <div class="card table-wrap"><table><thead><tr><th>Passenger</th><th>Seat</th><th>Class</th><th class="num">Fare</th></tr></thead><tbody id="summary-body"></tbody><tfoot id="summary-foot"></tfoot></table></div>
       <div id="submit-msg" class="notice error" role="alert" hidden></div>

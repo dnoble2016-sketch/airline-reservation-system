@@ -1,0 +1,10 @@
+registered and signed in as Sam Rivera
+search results: 1 flight(s)
+expired promo message: That promo code expired on 2026-01-31.
+valid promo message: WELCOME10 applied: 10% off any booking.
+summary footer: Subtotal	$538.00 Promo WELCOME10	-$53.80 Total fare	$484.20
+booking reference GSZ4FFUF | Booking reference GSZ4FFUF Status CONFIRMED
+confirmation footer: Subtotal $538.00 | Promo WELCOME10 -$53.80 | Total fare $484.20
+after cancel: Booking reference GSZ4FFUF Status CANCELLED
+no-results state shown
+console errors: ['Failed to load resource: the server responded with a status of 400 (Bad Request)']

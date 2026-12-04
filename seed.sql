@@ -74,3 +74,11 @@ JOIN (SELECT a.n * 10 + b.n + 1 AS n
       FROM (SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4
             UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) b
       CROSS JOIN (SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) a) d;
+
+-- Promo codes for the discount program (eligibility = active flag, expiry date, minimum fare subtotal).
+INSERT INTO promo_codes (code, description, discount_type, discount_value, min_subtotal, expires_on, is_active) VALUES
+ ('WELCOME10', '10% off any booking',                    'PERCENT', 10.00,   0.00, '2027-12-31', 1),
+ ('SAVE50',    '$50 off bookings of $300 or more',        'FIXED',   50.00, 300.00, '2027-12-31', 1),
+ ('FAMILY12',  '12% off bookings of $400 or more',        'PERCENT', 12.00, 400.00, '2027-12-31', 1),
+ ('EXPIRED20', '20% off (expired demo code)',             'PERCENT', 20.00,   0.00, '2026-01-31', 1),
+ ('RETIRED15', '15% off (deactivated demo code)',         'PERCENT', 15.00,   0.00, '2027-12-31', 0);

@@ -1,6 +1,7 @@
 const express = require('express');
 const pool = require('../db');
 const { HttpError, asyncHandler } = require('../lib/errors');
+const { validateSearch } = require('../lib/validate');
 
 const router = express.Router();
 
@@ -26,15 +27,7 @@ const FLIGHT_JOINS = `
   JOIN airports d ON d.airport_id = f.destination_airport_id`;
 
 router.get('/flights/search', asyncHandler(async (req, res) => {
-  const origin = String(req.query.origin || '').toUpperCase();
-  const destination = String(req.query.destination || '').toUpperCase();
-  const date = String(req.query.date || '');
-  const passengers = Number(req.query.passengers || 1);
-  if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(destination)) throw new HttpError(400, 'Choose an origin and a destination airport.');
-  if (origin === destination) throw new HttpError(400, 'Origin and destination must be different airports.');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new HttpError(400, 'Choose a travel date.');
-  if (!Number.isInteger(passengers) || passengers < 1 || passengers > 6) throw new HttpError(400, 'Passengers must be between 1 and 6.');
-
+  const { origin, destination, date, passengers } = validateSearch(req.query);
   const [rows] = await pool.execute(
     `SELECT ${FLIGHT_COLUMNS} ${FLIGHT_JOINS}
      WHERE o.iata_code = ? AND d.iata_code = ? AND DATE(fi.departure_at) = ?

@@ -1,0 +1,25 @@
+BETA migration (migrations/beta.sql) run against the live ALPHA database
+(which holds the bookings created by the alpha browser flow and the alpha race test).
+
+== BEFORE: bookings and duplicate seat allocations
+status	bookings
+CONFIRMED	5
+instance_id	seat_id	active_allocations
+160	90	4
+== RUNNING migration
+migration finished without errors
+
+== AFTER
+status	bookings
+CONFIRMED	2
+CANCELLED	3
+duplicate_seat_groups
+0
+status	payments
+PAID	2
+REFUNDED	3
+
+== Index check (run separately after the migration)
+INDEX_NAME	COLUMN_NAME	NON_UNIQUE
+uq_active_seat	instance_id	0
+uq_active_seat	active_seat_key	0
