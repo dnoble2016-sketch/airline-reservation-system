@@ -1,0 +1,9 @@
+Airline Reservation System - Final Term Project (Fall 2026)
+Student: Demetric Noble
+
+GitHub repository: PASTE THE REPOSITORY URL HERE (for example https://github.com/dnoble2016-sketch/airline-reservation-system)
+YouTube video:     PASTE THE YOUTUBE URL HERE
+
+Git tags in the repository: alpha, beta, production
+Make sure the repository is public, or that the instructor has been added as a collaborator, and that the tags are pushed (git push origin --tags).
+Replace both placeholder lines above before submitting; this file must contain the two real links.

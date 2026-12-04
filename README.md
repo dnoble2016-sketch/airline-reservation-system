@@ -14,6 +14,20 @@ Everything in the database is synthetic. No real passenger data is used and no r
 - Duplicate-seat protection enforced twice: a row lock inside the booking transaction and a unique key in MySQL.
 - Administrator: dashboard, airports, aircraft (seat maps generated from rows, seats per row and business rows), flights, dated departures (batch scheduling, fare edit, cancel), reservation search, cancel with refund, audit log.
 
+## Screenshots
+Taken from the running production version (more in `evidence/production/screenshots/`).
+
+| Search results | Seat selection and fare | Confirmation |
+|---|---|---|
+| ![Search results](evidence/production/screenshots/03-results.png) | ![Booking](evidence/production/screenshots/05-booking-seats.png) | ![Confirmation](evidence/production/screenshots/06-confirmation.png) |
+
+| My bookings | Admin dashboard | Phone width |
+|---|---|---|
+| ![My bookings](evidence/production/screenshots/06b-my-bookings.png) | ![Admin dashboard](evidence/production/screenshots/10-admin-dashboard.png) | ![Mobile results](evidence/production/screenshots/08-mobile-results.png) |
+
+## Architecture
+Browser (static HTML, CSS and JavaScript in `public/`) calls JSON routes in Express (`routes/`) with `fetch`. Routes validate input (`lib/`), check the session and role (`middleware/`), and read or write MySQL through a mysql2 connection pool (`db.js`). A booking runs in one transaction that locks the departure row, checks the seats, and writes bookings, passengers, seat assignments and the simulated payment together. The design documents in `docs/` explain every page, route and table.
+
 ## Requirements
 - Node.js 18 or newer and npm
 - MySQL 8 (or MariaDB 10.5+) running locally with an account that may create a database
@@ -62,6 +76,7 @@ scripts/               setup-db.js, race-test.js, behavior-check.js
 tests/api.test.js      35 automated tests (npm test)
 tests/browser/         Chromium scripts (Playwright) for end-to-end, mobile and accessibility checks
 evidence/              saved output and screenshots for alpha, beta and production
+docs/                  the five stage reports (Word), figures, Codex development log, video script
 CHANGELOG.md           what changed in each stage
 ```
 
@@ -79,6 +94,17 @@ python3 tests/browser/allpages.py
 python3 tests/browser/axe_run.py
 ```
 `node scripts/race-test.js 10` sends ten simultaneous bookings for one seat; exactly one must succeed.
+
+## Documentation
+| Report | File |
+|---|---|
+| 1 Problem Definition | `docs/Problem_Definition.docx` |
+| 2 Problem Analysis | `docs/Problem_Analysis.docx` |
+| 3 Solution Synthesis | `docs/Solution_Synthesis.docx` |
+| 4 Implementation Report | `docs/Implementation_Report.docx` |
+| 5 Test and Evaluation | `docs/Test_and_Evaluation.docx` |
+| Codex development log | `docs/Codex_Development_Log.md` |
+| Change log | `CHANGELOG.md` |
 
 ## Version history
 Git tags mark the three stages: `alpha`, `beta`, `production`. See CHANGELOG.md for each stage, the defects found and the fixes. To upgrade an alpha database in place use `migrations/beta.sql` then `migrations/production.sql`; a fresh install only needs `schema.sql`.
