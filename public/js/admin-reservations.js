@@ -15,7 +15,7 @@
     const box = $('list');
     try {
       const { reservations } = await AR.api('/admin/reservations?' + query());
-      box.innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + (reservations.length ? `<div class="card table-wrap"><table>
+      box.innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + (reservations.length ? `<div class="card table-wrap"><table>
         <thead><tr><th>Reference</th><th>Customer</th><th>Flight</th><th>Departure</th><th class="num">Pax</th><th class="num">Total</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
         ${reservations.map((r) => `<tr><td><strong>${AR.esc(r.reference)}</strong></td><td>${AR.esc(r.customerName)}<br><span class="meta">${AR.esc(r.customerEmail)}</span></td>
           <td>${AR.esc(r.flightNumber)}<br><span class="meta">${AR.esc(r.originCode)} to ${AR.esc(r.destinationCode)}</span></td>

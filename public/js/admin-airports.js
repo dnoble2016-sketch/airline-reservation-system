@@ -17,7 +17,7 @@
   async function load(notice) {
     try {
       ({ airports } = await AR.api('/admin/airports'));
-      list.innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + (airports.length ? `<div class="card table-wrap"><table>
+      list.innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + (airports.length ? `<div class="card table-wrap"><table>
         <thead><tr><th>Code</th><th>Name</th><th>City</th><th>Country</th><th class="num">Flights</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
         ${airports.map((a) => `<tr><td><strong>${AR.esc(a.code)}</strong></td><td>${AR.esc(a.name)}</td><td>${AR.esc(a.city)}</td><td>${AR.esc(a.country)}</td><td class="num">${a.flightCount}</td>
           <td><div class="row-actions">${confirming === a.id

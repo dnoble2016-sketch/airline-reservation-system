@@ -28,6 +28,8 @@ const AR = (() => {
   const safeNext = (n) => (n && /^[a-z0-9-]+\.html(\?[\w=&%-]*)?$/i.test(n) ? n : 'index.html');
 
   function showMessage(el, text, kind = 'error') {
+    // A new error replaces any success notice left over from an earlier action, so the two never show together.
+    if (text && kind === 'error') document.querySelectorAll('[data-flash]').forEach((n) => n.remove());
     el.hidden = !text;
     el.className = 'notice ' + kind;
     el.textContent = text || '';

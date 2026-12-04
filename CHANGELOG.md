@@ -32,6 +32,7 @@ Defects found by the new tests and fixed before tagging:
 - The admin pages never loaded `admin-common.js`, so the role guard did not run. All `admin*` pages now include it.
 - A button with `id="reset"` inside a form shadowed `form.reset()`, so saving an airport threw an error after the data was saved. Renamed to `cancel-edit`.
 - Visually hidden table cells escaped their scroll container and caused sideways scrolling on a phone-width screen. `.table-wrap` is now `position: relative`.
+- A green "added" notice stayed on screen beside a later red error (found while reviewing screenshots). A new error now clears earlier success notices.
 Known limitations (not fixed, stated honestly):
 - One flight per booking (no connections, round trips, hotels or car rentals); payments are simulated and only the last four card digits are stored.
 - Sessions use the in-memory store, so everyone is signed out when the server restarts (bookings are kept; verified by test).

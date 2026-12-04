@@ -19,7 +19,7 @@
     const keepB = $('b-flight').value; const keepF = $('f-flight').value;
     $('b-flight').innerHTML = opts; $('f-flight').innerHTML = '<option value="">All flights</option>' + opts;
     if (keepB) $('b-flight').value = keepB; if (keepF) $('f-flight').value = keepF;
-    $('flights').innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + (flights.length ? `<div class="card table-wrap"><table>
+    $('flights').innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + (flights.length ? `<div class="card table-wrap"><table>
       <thead><tr><th>Flight</th><th>Route</th><th>Departs</th><th class="num">Minutes</th><th class="num">Economy</th><th class="num">Business</th><th class="num">Departures</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
       ${flights.map((f) => `<tr><td><strong>${AR.esc(f.flightNumber)}</strong></td><td>${AR.esc(f.originCode)} to ${AR.esc(f.destinationCode)}</td><td>${AR.esc(f.scheduledDeparture)}</td>
         <td class="num">${f.durationMinutes}</td><td class="num">${AR.money(f.baseEconomyFare)}</td><td class="num">${AR.money(f.baseBusinessFare)}</td><td class="num">${f.departureCount}</td>
@@ -51,7 +51,7 @@
     const box = $('departures');
     try {
       const { departures } = await AR.api('/admin/departures?' + q);
-      box.innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + (departures.length ? `<div class="card table-wrap"><table>
+      box.innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + (departures.length ? `<div class="card table-wrap"><table>
         <thead><tr><th>Flight</th><th>Departs</th><th>Aircraft</th><th class="num">Sold</th><th>Status</th><th>Economy $</th><th>Business $</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
         ${departures.map((d) => `<tr><td><strong>${AR.esc(d.flightNumber)}</strong><br><span class="meta">${AR.esc(d.originCode)} to ${AR.esc(d.destinationCode)}</span></td>
           <td>${AR.dateLong(d.departureAt)}<br><span class="meta">${AR.time12(d.departureAt)}</span></td><td>${AR.esc(d.aircraft)}</td><td class="num">${d.seatsSold}/${d.seatCount}</td><td>${ADM.badge(d.status)}</td>

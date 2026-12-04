@@ -12,7 +12,7 @@
         list.innerHTML = '<div class="empty"><strong>No bookings yet.</strong><br><a href="index.html">Search flights</a> to make your first reservation.</div>';
         return;
       }
-      list.innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + `<div class="card table-wrap"><table>
+      list.innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + `<div class="card table-wrap"><table>
         <thead><tr><th>Reference</th><th>Flight</th><th>Departure</th><th class="num">Passengers</th><th class="num">Total</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>${bookings.map((b) => `<tr>
           <td><a href="confirmation.html?ref=${encodeURIComponent(b.reference)}"><strong>${AR.esc(b.reference)}</strong></a></td>

@@ -14,7 +14,7 @@
     document.title = `Booking ${b.reference} - Airline Reservation System`;
     const canCancel = b.status === 'CONFIRMED' && isFuture(b);
     box.innerHTML = `
-      ${notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : ''}
+      ${notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : ''}
       <section class="pass" aria-label="Itinerary">
         <div class="main">
           <p class="meta">Flight ${AR.esc(f.flightNumber)} &middot; one flight, no connections</p>

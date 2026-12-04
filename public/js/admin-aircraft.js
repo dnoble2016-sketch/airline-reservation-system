@@ -20,7 +20,7 @@
   async function load(notice) {
     try {
       ({ aircraft } = await AR.api('/admin/aircraft'));
-      list.innerHTML = (notice ? `<div class="notice ok" role="status">${AR.esc(notice)}</div>` : '') + (aircraft.length ? `<div class="card table-wrap"><table>
+      list.innerHTML = (notice ? `<div class="notice ok" role="status" data-flash>${AR.esc(notice)}</div>` : '') + (aircraft.length ? `<div class="card table-wrap"><table>
         <thead><tr><th>Registration</th><th>Model</th><th class="num">Seats</th><th>Layout</th><th class="num">Departures</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
         ${aircraft.map((a) => `<tr><td><strong>${AR.esc(a.registration)}</strong></td><td>${AR.esc(a.model)}</td><td class="num">${a.seatCount}</td>
           <td>${a.seatRows} rows x ${a.seatsPerRow}, ${a.businessRows} business</td><td class="num">${a.departureCount}</td>
