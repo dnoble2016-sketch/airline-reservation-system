@@ -4,7 +4,7 @@
 
 This project was developed with **Claude** (Anthropic's AI coding assistant, working in a Claude Code session, model Claude Sonnet 5.5). **Codex CLI was not used.** The assignment names Codex CLI; the student reports that the instructor encourages AI use, and this log records the AI tool that was actually used. The student should tell the instructor which tool was used when submitting.
 
-The alpha and beta versions were first written earlier in the same conversation. A workspace reset then lost the files (see entry 10), so alpha and beta were rebuilt on **4 December 2026** from the code in the conversation, and the production stage was built after that. For that reason every Git commit is dated 2026-12-04, and the commit author is a placeholder ("Airline Reservation Project"). The history records the three stages; it is not a record of weeks of work.
+The alpha and beta versions were first written earlier in the same conversation. A workspace reset then lost the files (see entry 10), so alpha and beta were rebuilt on **4 December 2026** from the code in the conversation, and the production stage was built after that. For that reason every Git commit is dated 4 or 5 December 2026 (the last ones are documentation commits), and the commit author is a placeholder ("Airline Reservation Project"). The history records the three stages; it is not a record of weeks of work.
 
 ## What the student typed
 
