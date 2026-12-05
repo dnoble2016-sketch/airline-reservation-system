@@ -14,6 +14,8 @@ Everything in the database is synthetic. No real passenger data is used and no r
 - Duplicate-seat protection enforced twice: a row lock inside the booking transaction and a unique key in MySQL.
 - Administrator: dashboard, airports, aircraft (seat maps generated from rows, seats per row and business rows), flights, dated departures (batch scheduling, fare edit, cancel), reservation search, cancel with refund, audit log.
 
+**Additional link:** a separate Replit deployment, [Aero - Airline Reservations](https://flight-booking-hub.replit.app). The system documented and tested in this repository is the code here.
+
 ## Screenshots
 Taken from the running production version (more in `evidence/production/screenshots/`).
 
