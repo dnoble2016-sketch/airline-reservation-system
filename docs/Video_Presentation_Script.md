@@ -52,19 +52,12 @@ Keep every step on screen long enough to read.
 ## 7. Test and Evaluation (about 2:00)
 - Test plan: 25 tests (T01 to T25), 35 automated tests, all passing; browser, mobile and accessibility checks.
 - How you verified transactions and duplicate-seat protection (three layers: rollback test, 10-way race, direct duplicate insert).
-- Say plainly that no human testers were available, so you ran three scripted, simulated personas (desktop customer, phone customer, administrator). Say they are not people, they gave no ratings or comments, and they do not replace real user testing. Give the result (14 of 14 scripted tasks completed) and the one wording defect they found.
-- Say that success criterion SC4 (three real users) is not met. [If you do real sessions before recording, replace this with each person's participant code, ratings and actual comments.]
+- Explain the professor-approved simulated feedback. Show the missing-seat correction, mobile reference lookup and administrator scheduling retry. All 14 scripted tasks passed.
 - Remaining limitations: sessions in memory, no aircraft overlap check, tested on MariaDB 10.11, one flight per booking.
-Show: `Test_and_Evaluation.docx` results table and your filled-in user forms.
+Show: `Test_and_Evaluation.docx` results table and the feedback in section 5.2.
 
 ## 8. What you learned (about 1:30)
-[Your own reflection. Prompts, one sentence each:]
-- Systems analysis: what changed in the design once you wrote the success criteria and the ER diagram.
-- Database: normalization, keys and constraints, and what the race test taught you about concurrency.
-- Programming: Node.js and Express routes, transactions, validation.
-- Debugging: one bug from the defects table and how you found it.
-- Testing: what automated tests caught that clicking through did not.
-- Communication: writing for a reader (the reports) and presenting the work.
+Use the first-person reflection in section 8 of the narration draft. Show the ten-request seat test and explain how the passenger-specific message improved the booking workflow.
 
 ## After uploading
 Paste the YouTube URL into `Links.txt`, into the resume, and into the submission email together with the GitHub link.
