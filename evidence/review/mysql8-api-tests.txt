@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> airline-reservation-system@1.0.0 test
+> node --test tests/api.test.js
+
+▶ authentication and validation
+  ✔ registration rejects a bad email, a weak password and a duplicate email (344.80562ms)
+  ✔ passwords are stored as bcrypt hashes, never as plain text (4.968966ms)
+  ✔ login succeeds, fails with a generic message, and logout ends the session (441.913174ms)
+  ✔ a new session id is issued at sign-in (session fixation defence) (104.171393ms)
+  ✔ state-changing requests must be JSON (7.441492ms)
+  ✔ security headers are present and X-Powered-By is hidden (5.062421ms)
+  ✔ flight search validates its inputs and returns matching departures (19.180537ms)
+✔ authentication and validation (929.508647ms)
+▶ booking, fares and integrity
+  ✔ booking requires sign-in (5.065656ms)
+  ✔ a two-passenger booking totals the right fare, gets a unique reference and persists (153.895903ms)
+  ✔ invalid payment and passenger details are rejected with 400 and nothing is saved (131.312257ms)
+  ✔ a seat already taken gives 409 and leaves no partial records (231.122877ms)
+  ✔ a failure in the middle of a booking rolls everything back (forced with a temporary trigger) (161.951784ms)
+  ✔ ten simultaneous requests for one seat: exactly one succeeds (1044.026034ms)
+  ✔ MySQL itself refuses a second ACTIVE allocation of the same seat (5.179359ms)
+  ✔ a full flight is not offered for search and cannot be booked (271.453288ms)
+✔ booking, fares and integrity (2005.132878ms)
+▶ promo codes
+  ✔ a percentage code reduces the total and is recorded on the booking (118.216854ms)
+  ✔ a fixed code applies once the minimum subtotal is met and is refused below it (214.471783ms)
+  ✔ expired, deactivated and unknown codes are refused and nothing is booked (318.743636ms)
+  ✔ the preview endpoint agrees with the booking calculation (102.210232ms)
+✔ promo codes (754.479599ms)
+▶ cancellation and access to other customers' bookings
+  ✔ cancelling releases the seat, refunds the payment and cannot be repeated (253.29738ms)
+  ✔ another customer cannot read or cancel a booking (404, same as "not found") (222.360458ms)
+  ✔ a booking cannot be cancelled after departure (117.576135ms)
+✔ cancellation and access to other customers' bookings (593.779729ms)
+▶ administrator access control
+  ✔ anonymous visitors get 401 on every administrator endpoint (26.325549ms)
+  ✔ a customer account gets 403 on every administrator endpoint (142.380751ms)
+  ✔ the administrator account is allowed (127.246235ms)
+  ✔ a customer cannot promote themselves by sending a role field (102.742293ms)
+✔ administrator access control (399.38957ms)
+▶ administrator maintenance
+  ✔ airports: create, reject duplicates and bad codes, update, block deleting one in use (36.295826ms)
+  ✔ aircraft: creating one generates the full seat map; one in use cannot be deleted (36.55403ms)
+  ✔ flights: validation, duplicate numbers, and protection of flights that have departures (39.338575ms)
+  ✔ departures: create a date range, skip duplicates, refuse past dates, honour weekdays (25.400232ms)
+  ✔ changing a fare affects new bookings only; existing bookings keep the price they paid (247.61958ms)
+  ✔ cancelling a departure cancels and refunds every booking on it and closes it to new bookings (218.826135ms)
+  ✔ reservations: filter, view any customer's booking, cancel with refund (133.679081ms)
+  ✔ every administrator change is written to the audit log (9.112677ms)
+✔ administrator maintenance (852.436112ms)
+▶ persistence across a real server restart
+  ✔ a booking made before the process is killed is still there after it restarts (1151.61994ms)
+✔ persistence across a real server restart (1151.926189ms)
+ℹ tests 35
+ℹ suites 7
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7993.458368

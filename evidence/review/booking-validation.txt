@@ -1,0 +1,3 @@
+PASS: Passenger 1: Enter the first and last name.
+PASS: Passenger 1: Enter the date of birth.
+PASS: Passenger 1: Select a seat on the map.

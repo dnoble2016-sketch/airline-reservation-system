@@ -90,7 +90,7 @@ def api_status(p, ref):
 note(f'SIMULATED test personas (scripted, not human participants). Run {datetime.datetime.now().isoformat(timespec="seconds")}')
 refs = {}
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
+    b = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None)
 
     # ---------------- S1: first-time desktop customer ----------------
     note('\nS1 - first-time desktop customer (Chromium 1200x900)')

@@ -51,3 +51,7 @@ These answers describe what the code does. Read the code beside each one, make s
 4. **Why a cancelled seat can be booked again.** Cancelling sets the assignment status to CANCELLED, which makes `active_seat_key` NULL. NULL values never collide in a unique key, so the seat can receive a new ACTIVE row.
 5. **How money is handled.** Fares are stored as `DECIMAL(10,2)`. The server converts to whole cents (`lib/money.js`), adds and applies discounts there, and converts back, so totals have no floating-point error. The `ck_bookings_total` rule requires `total_fare = subtotal - discount_amount`.
 6. **Flight and flight instance.** A `flights` row is the reusable definition (number, route, time of day, duration, base fares). A `flight_instances` row is one dated departure of it, with its own aircraft, fares and status. Bookings and seats refer to the dated departure.
+
+## December 5 submission review
+
+Demetric requested a rubric review and preparation of a separate repository. Codex in ChatGPT Work reviewed the supplied implementation. This was a post-production review; the original three release tags retain their recorded provenance. The review corrected the booking form’s first-error summary and added a focused validation check. The MySQL and MariaDB runs each passed all 35 API tests. Chromium completed the 14 scripted persona tasks using MySQL. The evaluation report and release notes distinguish these runs from human sessions.

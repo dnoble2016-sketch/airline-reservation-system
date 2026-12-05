@@ -46,3 +46,7 @@ Known limitations (not fixed, stated honestly):
 - Added `tests/browser/personas.py`: three scripted, simulated test personas (desktop customer, phone customer, administrator). They are not human participants. Output: `evidence/production/simulated-sessions.txt` (14 of 14 scripted tasks completed).
 - No human user sessions were done, so success criterion SC4 is not met; this is stated in `docs/Test_and_Evaluation.docx`.
 - Open minor defect found by the personas: when only a seat is missing, the booking page summary says "Fix the highlighted passenger details before confirming" (`public/js/booking.js`). Not fixed, to keep the tagged production version unchanged.
+
+## Post-production submission review — December 5, 2026
+
+The booking summary now identifies the affected passenger and the corrective action for the first validation error. All 35 API tests passed on MySQL 8.0.40 and MariaDB 10.11.11. The real Chromium UI completed 14 scripted tasks against MySQL. Focused validation checks cover a missing name, birth date and seat. The original production tag retains the version used for the first evaluation.

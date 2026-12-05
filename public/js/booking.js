@@ -122,7 +122,7 @@
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     AR.showMessage(submitMsg, '');
-    let ok = true;
+    let firstIssue = '';
     const passengers = [];
     for (let i = 0; i < count; i += 1) {
       const get = (f) => document.querySelector(`[data-i="${i}"][data-f="${f}"]`);
@@ -133,10 +133,10 @@
       else if (!p.dateOfBirth) err.textContent = 'Enter the date of birth.';
       else if (p.dateOfBirth > AR.today()) err.textContent = 'The date of birth cannot be in the future.';
       else if (!p.seatId) err.textContent = 'Select a seat on the map.';
-      if (err.textContent) ok = false;
+      if (err.textContent && !firstIssue) firstIssue = `Passenger ${i + 1}: ${err.textContent}`;
       passengers.push(p);
     }
-    if (!ok) { AR.showMessage(submitMsg, 'Fix the highlighted passenger details before confirming.'); return; }
+    if (firstIssue) { AR.showMessage(submitMsg, firstIssue); return; }
     const btn = document.getElementById('submit-btn');
     btn.disabled = true; btn.textContent = 'Booking...';
     try {

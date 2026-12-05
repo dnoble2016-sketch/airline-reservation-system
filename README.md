@@ -119,3 +119,9 @@ Git tags mark the three stages: `alpha`, `beta`, `production`. See CHANGELOG.md 
 - Nothing prevents the same aircraft being scheduled on two overlapping departures.
 - Admin pages are static HTML; the API enforces who may do what.
 - Sign-in rate limiting is per IP address.
+
+## Independent verification of the reviewed version
+
+On December 5, 2026, Node.js 24.22.3 ran all 35 API tests successfully against MySQL 8.0.40 and MariaDB 10.11.11. Chromium 158 completed the 14 scripted persona tasks against MySQL. These were automated sessions. Three human evaluations and the presentation are pending. The reviewed code is on main; the alpha, beta and production tags preserve the three original releases.
+
+See [MySQL results](evidence/review/mysql8-api-tests.txt), [MariaDB results](evidence/review/mariadb-api-tests.txt) and [browser results](evidence/review/simulated-sessions.txt). Run the focused form check with `node tests/booking-validation-check.cjs`.
