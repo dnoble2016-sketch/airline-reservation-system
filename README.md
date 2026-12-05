@@ -92,6 +92,7 @@ python3 tests/browser/e2e.py production
 python3 tests/browser/e2e_admin.py production
 python3 tests/browser/allpages.py
 python3 tests/browser/axe_run.py
+python3 tests/browser/personas.py production   # three scripted, simulated test personas (not human participants)
 ```
 `node scripts/race-test.js 10` sends ten simultaneous bookings for one seat; exactly one must succeed.
 

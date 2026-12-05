@@ -41,3 +41,8 @@ Known limitations (not fixed, stated honestly):
 - The login rate limit is per IP address.
 - Automated tests ran against MariaDB 10.11 in the build environment, not MySQL 8; the schema uses only features common to both.
 - axe-core finds only part of the accessibility problems; the confirmation page was checked by hand, not by the scan.
+
+## After the production tag (documentation and evidence only; no application code changed)
+- Added `tests/browser/personas.py`: three scripted, simulated test personas (desktop customer, phone customer, administrator). They are not human participants. Output: `evidence/production/simulated-sessions.txt` (14 of 14 scripted tasks completed).
+- No human user sessions were done, so success criterion SC4 is not met; this is stated in `docs/Test_and_Evaluation.docx`.
+- Open minor defect found by the personas: when only a seat is missing, the booking page summary says "Fix the highlighted passenger details before confirming" (`public/js/booking.js`). Not fixed, to keep the tagged production version unchanged.

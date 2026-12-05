@@ -52,8 +52,8 @@ Keep every step on screen long enough to read.
 ## 7. Test and Evaluation (about 2:00)
 - Test plan: 25 tests (T01 to T25), 35 automated tests, all passing; browser, mobile and accessibility checks.
 - How you verified transactions and duplicate-seat protection (three layers: rollback test, 10-way race, direct duplicate insert).
-- [Your three users: for each, the participant code, what they did, their ratings and their actual comments.]
-- [What you changed because of their feedback and who retested it.]
+- Say plainly that no human testers were available, so you ran three scripted, simulated personas (desktop customer, phone customer, administrator). Say they are not people, they gave no ratings or comments, and they do not replace real user testing. Give the result (14 of 14 scripted tasks completed) and the one wording defect they found.
+- Say that success criterion SC4 (three real users) is not met. [If you do real sessions before recording, replace this with each person's participant code, ratings and actual comments.]
 - Remaining limitations: sessions in memory, no aircraft overlap check, tested on MariaDB 10.11, one flight per booking.
 Show: `Test_and_Evaluation.docx` results table and your filled-in user forms.
 

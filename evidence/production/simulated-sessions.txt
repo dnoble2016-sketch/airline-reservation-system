@@ -1,0 +1,37 @@
+SIMULATED test personas (scripted, not human participants). Run 2026-12-05T04:11:17
+
+S1 - first-time desktop customer (Chromium 1200x900)
+  [S1] Register and sign in: COMPLETED, 4 actions, 0 console error(s)
+  [S1] 1 Search for a flight (ATL to MIA, 2 passengers): COMPLETED, 6 actions, 0 console error(s) - 1 flight(s) found
+      message seen -> search with nothing chosen: Choose both an origin and a destination airport.
+  [S1] 2 Reserve (2 passengers, seats 1A and 4C): COMPLETED, 15 actions, 1 console error(s) - reference KV3KLDBB; Total fare	$538.00
+      message seen -> confirm before choosing seats: Select a seat on the map. | Select a seat on the map. | Fix the highlighted passenger details before confirming.
+      message seen -> card 4111 1111 1111 1112: Enter a valid fictional test card number, for example 4111 1111 1111 1111.
+  [S1] 3 Retrieve the confirmation (home, My bookings, open it): COMPLETED, 2 actions, 0 console error(s) - same reference shown on the reopened confirmation
+  [S1] 4 Cancel the booking: COMPLETED, 2 actions, 0 console error(s) - status read back through the API: CANCELLED
+
+S2 - phone customer (iPhone 13 emulation, touch)
+  [S2] Register and sign in (weak password first): COMPLETED, 8 actions, 0 console error(s)
+      message seen -> register with weak password: Password must be at least 8 characters and include a letter and a number.
+  [S2] 1 Search for a flight (ATL to MIA, 1 passenger): COMPLETED, 5 actions, 0 console error(s) - 1 flight(s) found
+  [S2] 2 Reserve (1 passenger, seat 3C, last name left blank first): COMPLETED, 11 actions, 0 console error(s) - reference P8JU23S6
+      message seen -> confirm with a last name missing: Enter the first and last name. | Fix the highlighted passenger details before confirming.
+      message seen -> confirm before choosing seats: Select a seat on the map. | Fix the highlighted passenger details before confirming.
+  [S2] 3 Retrieve the confirmation (look up by reference on My bookings): COMPLETED, 4 actions, 0 console error(s) - lower-case reference accepted
+      message seen -> lookup with a too-short reference: A booking reference has 8 letters and digits, for example Z2D4G7RS.
+  [S2] 4 Cancel the booking: COMPLETED, 2 actions, 0 console error(s) - status read back through the API: CANCELLED
+  [S2] horizontal page scroll on phone, by page: {"register": false, "results": false, "confirmation": false, "my-bookings": false}
+
+S3 - administrator (Chromium 1200x900, demo administrator account)
+  [S3] A Open the dashboard: COMPLETED, 0 actions, 0 console error(s) - Upcoming departures 560 | Confirmed bookings 0 | Cancelled bookings 2 | Revenue (paid, simulated) $0.00 | Refunded (simulated) $667.00 | Seats sold, upcoming 0 of 33280 (0%) | Customer accounts 3
+  [S3] B Schedule departures for a date range: COMPLETED, 6 actions, 0 console error(s)
+      message seen -> first run: Created 7 departure(s). Skipped 0 (already scheduled or already in the past).
+      message seen -> same range again: Created 0 departure(s). Skipped 7 (already scheduled or already in the past).
+  [S3] C Find a customer reservation by reference and read its status: COMPLETED, 3 actions, 0 console error(s) - 1 row(s) for KV3KLDBB; detail shows CANCELLED
+  [S3] D Check the change was recorded (dashboard recent actions): COMPLETED, 0 actions, 0 console error(s) - dashboard lists the new departures among recent actions
+  [S3] a signed-in customer opening admin.html was redirected to: index.html | API status for the same customer: 403
+  [S1] total console errors: 1 -> Failed to load resource: the server responded with a status of 400 (Bad Request)
+  [S2] total console errors: 0
+  [S3] total console errors: 0
+
+SUMMARY: 14 of 14 scripted tasks completed. No satisfaction ratings or opinions were collected: these personas are scripts.
