@@ -103,7 +103,7 @@ python3 tests/browser/axe_run.py
 | 3 Solution Synthesis | `docs/Solution_Synthesis.docx` |
 | 4 Implementation Report | `docs/Implementation_Report.docx` |
 | 5 Test and Evaluation | `docs/Test_and_Evaluation.docx` |
-| Codex development log | `docs/Codex_Development_Log.md` |
+| AI development log (the assignment's Codex log; the tool used was Claude) | `docs/Codex_Development_Log.md` |
 | Change log | `CHANGELOG.md` |
 
 ## Version history

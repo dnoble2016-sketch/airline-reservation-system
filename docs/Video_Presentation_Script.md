@@ -35,7 +35,7 @@ Show: `erd.png`, then `schema.sql` at the `active_seat_key` line.
 Show: `Solution_Synthesis.docx` page inventory and traceability table.
 
 ## 5. Coding, Codex CLI and the three versions (about 2:00)
-- [State truthfully which tools you used and for what. Describe what you changed or debugged yourself.]
+- The AI tool was Claude, not Codex CLI; say that plainly. Claude generated the code, SQL, tests and reports from the assignment; show `docs/Codex_Development_Log.md` (17 entries: what was generated, the errors, the corrections, the test results). [Add what you changed, debugged or decided yourself.]
 - Alpha: what worked; the limitations it had (race test: 4 accepted for one seat; weak validation; no security headers).
 - Beta: three improvements (security, transactions and duplicate-seat protection, discount program) plus cancellation and My bookings.
 - Production: administrator interface, automated tests, audit log and dashboard, accessibility and mobile fixes; six defects found by testing and fixed.
